@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cranky Clicks photography library — original photographs across nature, animals, birds, street, travel and more.">
+<meta name="theme-color" content="#050505">
+<title>Library — Cranky Clicks</title>
+<style>
+:root{--bg:#050505;--text:#f2f2ee;--muted:#95958e;--line:rgba(255,255,255,.1);--max:1400px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px}
+.navin{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(5,5,5,.88);backdrop-filter:blur(18px)}
+.brand{font-size:.75rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
+.links{display:flex;gap:5px}.links a{padding:9px 12px;border-radius:999px;color:#a7a79f;font-size:.75rem}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.page{max-width:var(--max);margin:auto;padding:112px 28px 80px}
+.library-banner{height:clamp(300px,46vw,520px);position:relative;margin:0 0 38px;border:1px solid rgba(255,255,255,.2);border-radius:26px;overflow:hidden;background:#050505;isolation:isolate;perspective:1500px;box-shadow:0 24px 75px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18);--mx:50%;--my:45%}
+.library-banner .banner-camera{position:absolute;inset:-3%;transform-style:preserve-3d;will-change:transform;transition:transform .5s ease}
+.library-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.64) saturate(.88) contrast(1.06);transform:translateZ(0) scale(1.045);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.library-banner:hover img{transform:translateZ(0) scale(1.075);filter:brightness(.72) saturate(1) contrast(1.06)}
+.library-banner .banner-depth{position:absolute;inset:0;z-index:1;transform:translateZ(18px) scale(1.015);background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 35%,rgba(0,0,0,.72)),linear-gradient(90deg,rgba(0,0,0,.55),transparent 70%)}
+.library-banner .banner-light{position:absolute;inset:0;z-index:2;transform:translateZ(35px);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.2),rgba(255,255,255,.055) 18%,transparent 43%);mix-blend-mode:screen;pointer-events:none;transition:background .12s ease}
+.library-banner .banner-glass{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(118deg,transparent 22%,rgba(255,255,255,.1) 36%,rgba(255,255,255,.025) 44%,transparent 56%);background-size:220% 100%;animation:bannerSheen 8s ease-in-out infinite;border:1px solid rgba(255,255,255,.08);border-radius:inherit}
+.library-banner .banner-grain{position:absolute;inset:0;z-index:4;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch' type='fractalNoise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.library-banner-copy{position:absolute;z-index:6;left:clamp(22px,5vw,62px);bottom:clamp(24px,5vw,52px);max-width:650px;transform:translateZ(55px);text-shadow:0 3px 28px rgba(0,0,0,.45)}
+.library-banner-copy h1{filter:drop-shadow(0 5px 24px rgba(0,0,0,.3));color:transparent;background:linear-gradient(108deg,#fff 0%,#fff 34%,rgba(255,255,255,.48) 45%,#fff 54%,#d8d8d2 72%,#fff 100%);background-size:240% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;animation:headingGlassShine 6.5s ease-in-out infinite}
+.library-banner-copy .k{display:inline-block;color:transparent;background:linear-gradient(105deg,#e8e8e2 0%,#fff 38%,rgba(255,255,255,.42) 48%,#f0f0ea 58%,#c9c9c2 100%);background-size:230% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;animation:headingGlassShine 7.5s ease-in-out infinite;text-shadow:0 0 18px rgba(255,255,255,.12)}
+.library-banner-copy p{color:rgba(255,255,255,.86);text-shadow:0 0 16px rgba(255,255,255,.12)}
+@keyframes headingGlassShine{0%,100%{background-position:100% 50%;filter:brightness(1)}50%{background-position:0% 50%;filter:brightness(1.22)}}
+@keyframes bannerSheen{0%,100%{background-position:140% 0;opacity:.35}50%{background-position:-40% 0;opacity:.85}}
+@media(prefers-reduced-motion:reduce){.library-banner .banner-camera,.library-banner img,.library-banner .banner-glass{animation:none;transition:none}}
+.library-banner-copy .k{color:#e0e0d9}
+.library-banner-copy h1{display:block;width:max-content;max-width:100%;margin:16px 0 12px;padding:0 0 .12em;font-size:clamp(3.5rem,10vw,8rem);line-height:1.02;letter-spacing:-.075em;overflow:visible}
+.library-banner-copy p{margin:0;color:rgba(255,255,255,.82);font-size:.82rem;line-height:1.55;max-width:400px}
+.library-heading{display:none;position:relative;margin:0 0 42px;padding:18px 0 26px;border-bottom:1px solid var(--line);overflow:hidden}
+.library-heading .k{color:#85857d}
+.library-heading h1{display:inline-block;margin:20px 0 14px;font-size:clamp(4rem,12vw,10rem);line-height:.78;letter-spacing:-.085em;transform-style:preserve-3d;transition:transform .22s ease,text-shadow .25s ease,letter-spacing .3s var(--ease);will-change:transform}
+.library-heading h1:hover{letter-spacing:-.065em;text-shadow:0 0 28px rgba(255,255,255,.2)}
+.library-heading p{max-width:430px;margin:0;color:rgba(242,242,238,.68);font-size:.82rem;line-height:1.55}
+.top{display:flex;align-items:end;justify-content:space-between;gap:35px}
+.k{color:#73736b;font-size:.64rem;text-transform:uppercase;letter-spacing:.23em}
+.top h1{margin:12px 0 0;font-size:clamp(4.2rem,12vw,10rem);line-height:.78;letter-spacing:-.085em;max-width:8ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:45px 0 24px}
+.f{padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:#85857d;background:transparent;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.f.active,.f:hover{background:rgba(255,255,255,.1);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.card{grid-column:span 4;position:relative;min-height:450px;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));backdrop-filter:blur(10px) saturate(125%);-webkit-backdrop-filter:blur(10px) saturate(125%);cursor:pointer;padding:0;text-align:left;color:var(--text);isolation:isolate;transform:translateY(22px);opacity:0;transition:transform .75s var(--ease),opacity .75s var(--ease),border-color .35s,box-shadow .35s}
+.card.wide{grid-column:span 8;min-height:590px}.card.tall{min-height:590px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .7s}
+.card.show{transform:translateY(0);opacity:1}.card:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:4px}.card:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--x,50%) var(--y,25%),rgba(255,255,255,.24),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.13),transparent 42%);opacity:.7;transition:opacity .35s;pointer-events:none}.card:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.88));pointer-events:none}.card:hover{transform:translateY(-8px) scale(1.008);border-color:rgba(255,255,255,.34);box-shadow:0 22px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}.card:hover:before{opacity:1}.card:before{right:15px;bottom:14px;color:rgba(255,255,255,.95);font-size:.58rem;font-weight:600;letter-spacing:.16em;opacity:.42;pointer-events:none;text-shadow:0 1px 5px #000}
+.card:hover img{transform:scale(1.06);filter:saturate(1.06)}
+.meta{position:absolute;z-index:2;left:19px;right:19px;bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.name{font-size:1.1rem}.type{margin-top:3px;color:#b0b0a8;font-size:.64rem;text-transform:uppercase;letter-spacing:.12em}
+.desc{display:block;margin-top:7px;max-width:340px;color:rgba(255,255,255,.78);font-size:.68rem;line-height:1.4}
+.missing{position:absolute;inset:0;display:grid;place-items:center;padding:25px;color:#b5b5aa;font-size:.8rem;text-align:center;letter-spacing:.04em;z-index:1}
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(8,8,8,.9);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;backdrop-filter:blur(10px)}
+.lightbox.open{opacity:1;visibility:visible}.box{width:min(1240px,100%);display:flex;align-items:center;justify-content:center;gap:16px}
+.frame{position:relative;flex:1;min-width:0;border:1px solid rgba(255,255,255,.18);border-radius:18px;overflow:hidden;background:#111}
+.frame img{display:block;width:100%;height:min(78vh,850px);object-fit:contain}
+.frame:after{content:"CRANKY CLICKS";position:absolute;right:20px;bottom:18px;color:rgba(255,255,255,.92);font-size:.62rem;font-weight:650;letter-spacing:.19em;opacity:.42;pointer-events:none}
+.caption-panel{flex:0 0 225px;padding:22px 20px;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:rgba(22,22,22,.8)}
+.caption-k{margin-bottom:13px;color:#aaa99f;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
+.caption-panel h2{margin:0 0 10px;font-size:1.1rem}.caption-panel p{margin:0;color:rgba(242,242,238,.72);font-size:.78rem;line-height:1.65}
+.close{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#222;color:#fff;z-index:2;cursor:pointer}
+.foot{max-width:var(--max);margin:auto;padding:0 28px 40px;color:#62625c;font-size:.7rem}
+@media(max-width:900px){.top{display:block}.card,.card.wide,.card.tall{grid-column:span 6;min-height:440px}}
+@media(max-width:620px){.nav{padding:12px}.links{display:none}.page{padding:125px 18px 70px}.library-banner{height:340px}.library-heading h1{font-size:clamp(3.6rem,15vw,6rem)}.grid{grid-template-columns:1fr}.card,.card.wide,.card.tall{grid-column:1;min-height:430px}.card.wide{min-height:470px}.box{flex-direction:column;max-height:calc(100vh - 28px);overflow-y:auto}.frame{flex:auto;width:100%}.frame img{height:60vh}.caption-panel{flex:auto;width:100%}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="navin"><a class="brand" href="index.html">CRANKY CLICKS</a><nav class="links"><a href="index.html">Home</a><a href="library.html">Library</a><a href="about.html">About</a></nav></div></header>
+<main class="page">
+  <section class="library-banner" id="libraryBanner" aria-label="Library banner"><div class="banner-camera" id="bannerCamera"><img id="libraryBannerImage" alt="Cranky Clicks photography collection banner"><div class="banner-depth" aria-hidden="true"></div><div class="banner-light" aria-hidden="true"></div><div class="banner-glass" aria-hidden="true"></div><div class="banner-grain" aria-hidden="true"></div></div><div class="library-banner-copy"><div class="k">CRANKY CLICKS / PHOTOGRAPHY ARCHIVE</div><h1>Frames<br>worth keeping.</h1><p>A collection of moments, places and details seen through my lens.</p></div></section>
+  <div class="filters" id="filters">
+    <button class="f active" data-filter="all">All</button><button class="f" data-filter="portrait">Portraits</button>
+    <button class="f" data-filter="nature">Nature</button><button class="f" data-filter="animals">Animals</button>
+    <button class="f" data-filter="birds">Birds</button><button class="f" data-filter="street">Street</button>
+    <button class="f" data-filter="travel">Travel</button><button class="f" data-filter="random">Random</button>
+  </div>
+  <div class="grid" id="gallery" aria-live="polite"></div>
+</main>
+<footer class="foot">© <span id="year"></span> Cranky Clicks · <a href="index.html">Home</a> · <a href="about.html">About</a></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photograph preview">
+  <div class="box"><div class="frame"><button class="close" id="close" type="button" aria-label="Close">×</button><img id="lbimg" alt=""></div>
+  <aside class="caption-panel"><div class="caption-k">Cranky Clicks / Image notes</div><h2 id="lbtitle">Photograph</h2><p id="lbdesc">A closer look at the moment.</p></aside></div>
+</div>
+<script>
+const photoGroups = {
+  animals:[367,5051,9772,57846],
+  birds:[20946,56289,58745,58746],
+  nature:[3010,3011,3383,3387,3388,3390,3391,3437,5911,14846,22970,23711,23712,23841,23848,24046,55610,55970,55971,55992,55995,55996,58310,58311,58365,58408,58508],
+  street:[2549,3360,3364,5138,5371,23840,23846,23847,57473,57680],
+  travel:[5497,5539,13795,14048,23839,54730,55963,57355,57414,58044],
+  portrait:[5507],
+  random:[22077,22553,54387,54390,56346,56948,57572,58163]
+};
+const categoryNames={portrait:"Portraits",nature:"Nature",animals:"Animals",birds:"Birds",street:"Street",travel:"Travel",random:"Random"};
+const categoryDescriptions={
+ portrait:"A people-focused photograph from the Cranky Clicks collection.",
+ nature:"A moment from the natural world, captured by Cranky Clicks.",
+ animals:"An animal portrait capturing character and a candid moment.",
+ birds:"Birdlife observed through the lens of Cranky Clicks.",
+ street:"An everyday urban moment, captured on the street.",
+ travel:"A place, journey or scene from the world around us.",
+ random:"A photograph awaiting a more specific collection."
+};
+const photos=Object.entries(photoGroups).flatMap(([category,ids])=>ids.map(id=>({id:String(id),category})));
+const gallery=document.getElementById("gallery");
+
+const libraryBanner=document.getElementById("libraryBanner");
+const bannerCamera=document.getElementById("bannerCamera");
+if(libraryBanner && bannerCamera && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const bannerFine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  libraryBanner.addEventListener("pointermove",e=>{
+    if(!bannerFine)return;
+    const r=libraryBanner.getBoundingClientRect();
+    const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+    const y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+    libraryBanner.style.setProperty("--mx",`${x*100}%`);
+    libraryBanner.style.setProperty("--my",`${y*100}%`);
+    bannerCamera.style.transform=`rotateX(${(0.5-y)*2.2}deg) rotateY(${(x-0.5)*3.2}deg)`;
+  },{passive:true});
+  libraryBanner.addEventListener("pointerleave",()=>{
+    libraryBanner.style.setProperty("--mx","50%");
+    libraryBanner.style.setProperty("--my","45%");
+    bannerCamera.style.transform="rotateX(0deg) rotateY(0deg)";
+  });
+}
+
+const bannerImage=document.getElementById("libraryBannerImage");
+if(bannerImage){
+  const bannerCandidates=["images/58408.jpg","images/58408.jpeg","images/58408.png","images/58408.webp","58408.jpg","58408.jpeg","58408.png","58408.webp"];
+  let bannerIndex=0;
+  const tryBanner=()=>{if(bannerIndex<bannerCandidates.length)bannerImage.src=bannerCandidates[bannerIndex++];};
+  bannerImage.addEventListener("error",tryBanner);tryBanner();
+}
+const extensions=[".jpg",".jpeg",".png",".webp"];
+// Try both the images/ folder and the repository root, in case files were uploaded outside images/.
+function imageCandidates(id){
+  return ["images/","./images/","","./"].flatMap(folder=>extensions.map(ext=>folder+id+ext));
+}
+function createPhotoCard(photo,index){
+  const card=document.createElement("button");
+  card.type="button";card.className="card"+(index%9===0?" wide":index%7===0?" tall":"");
+  card.dataset.cat=photo.category;card.dataset.title=categoryNames[photo.category];
+  card.dataset.description=categoryDescriptions[photo.category];
+  const image=document.createElement("img");image.loading="lazy";image.alt=`${categoryNames[photo.category]} photograph`;
+  const missing=document.createElement("div");missing.className="missing";missing.textContent=`Photograph unavailable. Check the image file in your images folder.`;
+  const candidates=imageCandidates(photo.id);let candidateIndex=0;
+  function tryNext(){
+    if(candidateIndex>=candidates.length){image.remove();card.appendChild(missing);return;}
+    image.src=candidates[candidateIndex++];
+  }
+  image.addEventListener("error",tryNext);
+  card.appendChild(image);
+  const meta=document.createElement("span");meta.className="meta";
+  const left=document.createElement("span");const name=document.createElement("span");name.className="name";name.textContent=`${categoryNames[photo.category]} frame`;
+  const type=document.createElement("span");type.className="type";type.textContent=categoryNames[photo.category];
+  left.append(name,document.createElement("br"),type);
+  const desc=document.createElement("span");desc.className="desc";desc.textContent=categoryDescriptions[photo.category];left.append(desc);
+  meta.append(left);card.append(meta);tryNext();return card;
+}
+photos.forEach((photo,index)=>gallery.appendChild(createPhotoCard(photo,index)));
+const filters=[...document.querySelectorAll(".f")],cards=[...document.querySelectorAll(".card")];
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reducedMotion){cards.forEach(card=>card.classList.add("show"));}
+else if("IntersectionObserver" in window){
+  const cardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("show");cardObserver.unobserve(entry.target);}
+  }),{threshold:.08});
+  cards.forEach(card=>cardObserver.observe(card));
+}else{cards.forEach(card=>card.classList.add("show"));}
+if(finePointer){
+  cards.forEach(card=>card.addEventListener("pointermove",event=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty("--x",`${((event.clientX-r.left)/r.width)*100}%`);
+    card.style.setProperty("--y",`${((event.clientY-r.top)/r.height)*100}%`);
+  }));
+}
+const lightbox=document.getElementById("lightbox"),lbimg=document.getElementById("lbimg");
+const lbtitle=document.getElementById("lbtitle"),lbdesc=document.getElementById("lbdesc"),closeButton=document.getElementById("close");
+filters.forEach(button=>button.addEventListener("click",()=>{
+  filters.forEach(item=>item.classList.remove("active"));button.classList.add("active");
+  const filter=button.dataset.filter;cards.forEach(card=>card.style.display=filter==="all"||card.dataset.cat===filter?"":"none");
+}));
+cards.forEach(card=>card.addEventListener("click",()=>{
+  const image=card.querySelector("img");if(!image||!image.complete||image.naturalWidth===0)return;
+  lbimg.src=image.currentSrc||image.src;lbimg.alt=image.alt;lbtitle.textContent=card.dataset.title;lbdesc.textContent=card.dataset.description;
+  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeButton.focus();
+}));
+function hideLightbox(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");lbimg.src="";document.body.style.overflow="";}
+closeButton.addEventListener("click",hideLightbox);
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)hideLightbox();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")hideLightbox();});
+const interactiveTitle=document.getElementById("interactiveTitle");
+if(interactiveTitle && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  interactiveTitle.addEventListener("pointermove",event=>{
+    const r=interactiveTitle.getBoundingClientRect();
+    const x=(event.clientX-r.left)/r.width-.5;
+    const y=(event.clientY-r.top)/r.height-.5;
+    interactiveTitle.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*7}deg) translateY(-3px)`;
+    interactiveTitle.style.textShadow=`${-x*12}px ${-y*10}px 24px rgba(255,255,255,.22)`;
+  });
+  interactiveTitle.addEventListener("pointerleave",()=>{
+    interactiveTitle.style.transform="perspective(900px) rotateX(0) rotateY(0) translateY(0)";
+    interactiveTitle.style.textShadow="";
+  });
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
